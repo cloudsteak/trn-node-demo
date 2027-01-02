@@ -23,7 +23,8 @@ app.use(express.static(path.join(path.dirname(new URL(import.meta.url).pathname)
 /* Kezdőlap */
 app.get('/', (req, res) => {
   const NodeVersion = process.versions;
-  res.render('index', { data: { nodeVersion: NodeVersion.node, title: 'Webalkalmazás az Azureban (2026)', host: hostname }, uzenetLista });
+  const currentYear = new Date().getFullYear().toString();
+  res.render('index', { data: { nodeVersion: NodeVersion.node, title: 'Webalkalmazás az Azureban (' + currentYear + ')', host: hostname }, uzenetLista });
 });
 
 /* Mentés */
